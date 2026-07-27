@@ -1,114 +1,296 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
+
 import "../App.css";
 
 function Feedback() {
 
     const [feedback, setFeedback] = useState({
+
         employeeTrainingId: "",
+
         trainingRelevance: "",
+
         appliedLearning: "",
+
         performanceImprovement: "",
+
         behavioralChange: "",
+
         overallEffectiveness: "",
+
         comments: ""
+
     });
 
     const handleChange = (e) => {
 
         setFeedback({
+
             ...feedback,
+
             [e.target.name]: e.target.value
+
         });
 
     };
 
     const submitFeedback = () => {
 
-        axios.post("http://localhost:8080/feedback", feedback)
+        if (
+
+            feedback.employeeTrainingId === "" ||
+
+            feedback.trainingRelevance === "" ||
+
+            feedback.performanceImprovement === "" ||
+
+            feedback.overallEffectiveness === ""
+
+        ) {
+
+            alert("Please fill all mandatory fields.");
+
+            return;
+
+        }
+
+        api.post("/feedback", feedback)
+
             .then(() => {
-                alert("Feedback Submitted Successfully!");
+
+                alert("Feedback submitted successfully!");
+
+                setFeedback({
+
+                    employeeTrainingId: "",
+
+                    trainingRelevance: "",
+
+                    appliedLearning: "",
+
+                    performanceImprovement: "",
+
+                    behavioralChange: "",
+
+                    overallEffectiveness: "",
+
+                    comments: ""
+
+                });
+
             })
+
             .catch((error) => {
+
                 console.log(error);
-                alert("Failed to submit feedback");
+
+                alert("Unable to submit feedback.");
+
             });
 
     };
 
     return (
 
-        <div className="container">
+        <>
 
-            <h1>Submit Feedback</h1>
+            <PageHeader
 
-            <input
-                type="number"
-                name="employeeTrainingId"
-                placeholder="Employee Training ID"
-                onChange={handleChange}
+                title="Submit Feedback"
+
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <input
-                type="number"
-                name="trainingRelevance"
-                placeholder="Training Relevance (1-5)"
-                onChange={handleChange}
-            />
+                <div className="form-container">
 
-            <br /><br />
+                    <div className="form-group">
 
-            <input
-                type="text"
-                name="appliedLearning"
-                placeholder="Applied Learning"
-                onChange={handleChange}
-            />
+                        <label>Employee Training ID</label>
 
-            <br /><br />
+                        <input
 
-            <input
-                type="number"
-                name="performanceImprovement"
-                placeholder="Performance Improvement (1-5)"
-                onChange={handleChange}
-            />
+                            type="number"
 
-            <br /><br />
+                            name="employeeTrainingId"
 
-            <input
-                type="text"
-                name="behavioralChange"
-                placeholder="Behavioral Change"
-                onChange={handleChange}
-            />
+                            placeholder="Employee Training ID"
 
-            <br /><br />
+                            value={feedback.employeeTrainingId}
 
-            <input
-                type="number"
-                name="overallEffectiveness"
-                placeholder="Overall Effectiveness (1-5)"
-                onChange={handleChange}
-            />
+                            onChange={handleChange}
 
-            <br /><br />
+                        />
 
-            <textarea
-                name="comments"
-                placeholder="Comments"
-                onChange={handleChange}
-            />
+                    </div>
 
-            <br /><br />
+                    <div className="form-group">
 
-            <button onClick={submitFeedback}>
-                Submit Feedback
-            </button>
+                        <label>Training Relevance (1-5)</label>
 
-        </div>
+                        <select
+
+                            name="trainingRelevance"
+
+                            value={feedback.trainingRelevance}
+
+                            onChange={handleChange}
+
+                        >
+
+                            <option value="">Select Rating</option>
+
+                            <option value="1">1</option>
+
+                            <option value="2">2</option>
+
+                            <option value="3">3</option>
+
+                            <option value="4">4</option>
+
+                            <option value="5">5</option>
+
+                        </select>
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Applied Learning</label>
+
+                        <input
+
+                            name="appliedLearning"
+
+                            placeholder="Applied Learning"
+
+                            value={feedback.appliedLearning}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Performance Improvement (1-5)</label>
+
+                        <select
+
+                            name="performanceImprovement"
+
+                            value={feedback.performanceImprovement}
+
+                            onChange={handleChange}
+
+                        >
+
+                            <option value="">Select Rating</option>
+
+                            <option value="1">1</option>
+
+                            <option value="2">2</option>
+
+                            <option value="3">3</option>
+
+                            <option value="4">4</option>
+
+                            <option value="5">5</option>
+
+                        </select>
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Behavioral Change</label>
+
+                        <input
+
+                            name="behavioralChange"
+
+                            placeholder="Behavioral Change"
+
+                            value={feedback.behavioralChange}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Overall Effectiveness (1-5)</label>
+
+                        <select
+
+                            name="overallEffectiveness"
+
+                            value={feedback.overallEffectiveness}
+
+                            onChange={handleChange}
+
+                        >
+
+                            <option value="">Select Rating</option>
+
+                            <option value="1">1</option>
+
+                            <option value="2">2</option>
+
+                            <option value="3">3</option>
+
+                            <option value="4">4</option>
+
+                            <option value="5">5</option>
+
+                        </select>
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Comments</label>
+
+                        <textarea
+
+                            name="comments"
+
+                            rows="5"
+
+                            placeholder="Enter comments..."
+
+                            value={feedback.comments}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <button
+
+                        className="primary-btn"
+
+                        onClick={submitFeedback}
+
+                    >
+
+                        Submit Feedback
+
+                    </button>
+
+                </div>
+
+            </ContentCard>
+
+        </>
 
     );
 

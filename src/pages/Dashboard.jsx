@@ -1,83 +1,102 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import "../App.css";
+
+import {
+    FaUsers,
+    FaBook,
+    FaClipboardCheck,
+    FaStar
+} from "react-icons/fa";
+
+import "./Dashboard.css";
 
 function Dashboard() {
 
     const navigate = useNavigate();
 
-    const [dashboard, setDashboard] = useState({
-        totalEmployees: 0,
-        totalTrainings: 0,
-        pendingFeedback: 0,
-        completedFeedback: 0,
-        overdueFeedback: 0
-    });
-
-    useEffect(() => {
-
-        axios.get("http://localhost:8080/dashboard")
-            .then(response => {
-                setDashboard(response.data);
-            })
-            .catch(error => {
-                console.log(error);
-            });
-
-    }, []);
-
     return (
 
-        <div className="container">
+        <div className="stats-grid">
 
-            <h1>Training Feedback Management System</h1>
+            <div
+                className="stat-card"
+                onClick={() => navigate("/employees")}
+            >
 
-            <div className="dashboard">
-
-                <div
-                    className="card"
-                    onClick={() => navigate("/employees")}
-                >
-                    <h2>👥 Employees</h2>
-                    <p>{dashboard.totalEmployees}</p>
-                    <small>View Employees →</small>
+                <div className="stat-icon blue">
+                    <FaUsers />
                 </div>
 
-                <div
-                    className="card"
-                    onClick={() => navigate("/trainings")}
-                >
-                    <h2>📚 Trainings</h2>
-                    <p>{dashboard.totalTrainings}</p>
-                    <small>View Trainings →</small>
+                <div>
+
+                    <h2>Employees</h2>
+
+                    <h1>124</h1>
+
+                    <p>Registered Employees</p>
+
                 </div>
 
-                <div
-                    className="card"
-                    onClick={() => navigate("/employee-training")}
-                >
-                    <h2>⏳ Pending Feedback</h2>
-                    <p>{dashboard.pendingFeedback}</p>
-                    <small>View Pending →</small>
+            </div>
+
+            <div
+                className="stat-card"
+                onClick={() => navigate("/trainings")}
+            >
+
+                <div className="stat-icon green">
+                    <FaBook />
                 </div>
 
-                <div
-                    className="card"
-                    onClick={() => navigate("/feedback-history")}
-                >
-                    <h2>✅ Completed Feedback</h2>
-                    <p>{dashboard.completedFeedback}</p>
-                    <small>View History →</small>
+                <div>
+
+                    <h2>Trainings</h2>
+
+                    <h1>18</h1>
+
+                    <p>Available Trainings</p>
+
                 </div>
 
-                <div
-                    className="card"
-                    onClick={() => navigate("/employee-training")}
-                >
-                    <h2>⚠️ Overdue Feedback</h2>
-                    <p>{dashboard.overdueFeedback}</p>
-                    <small>View Overdue →</small>
+            </div>
+
+            <div
+                className="stat-card"
+                onClick={() => navigate("/employee-training")}
+            >
+
+                <div className="stat-icon orange">
+                    <FaClipboardCheck />
+                </div>
+
+                <div>
+
+                    <h2>Assignments</h2>
+
+                    <h1>72</h1>
+
+                    <p>Training Assigned</p>
+
+                </div>
+
+            </div>
+
+            <div
+                className="stat-card"
+                onClick={() => navigate("/feedback-history")}
+            >
+
+                <div className="stat-icon purple">
+                    <FaStar />
+                </div>
+
+                <div>
+
+                    <h2>Feedback</h2>
+
+                    <h1>95%</h1>
+
+                    <p>Completion Rate</p>
+
                 </div>
 
             </div>

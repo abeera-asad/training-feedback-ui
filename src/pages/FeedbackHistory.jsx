@@ -1,39 +1,55 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { FaSearch } from "react-icons/fa";
+
+import api from "../services/api";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
+import StatusBadge from "../components/StatusBadge";
+
 import "../App.css";
 
 function FeedbackHistory() {
 
     const [feedbacks, setFeedbacks] = useState([]);
+
     const [search, setSearch] = useState("");
 
     useEffect(() => {
 
-        axios.get("http://localhost:8080/feedback/all")
-            .then((response) => {
-                setFeedbacks(response.data);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+        loadFeedback();
 
     }, []);
 
-    const filteredFeedbacks = feedbacks.filter((feedback) =>
+    const loadFeedback = () => {
+
+        api.get("/feedback/all")
+
+                .then((response) => {
+
+                    setFeedbacks(response.data);
+
+                })
+
+                .catch(console.log);
+
+    };
+
+    const filteredFeedbacks = feedbacks.filter(feedback =>
 
         feedback.employeeTraining.employee.employeeName
             .toLowerCase()
-            .includes(search.toLowerCase()) ||
+            .includes(search.toLowerCase())
+
+        ||
 
         feedback.employeeTraining.training.trainingName
             .toLowerCase()
-            .includes(search.toLowerCase()) ||
+            .includes(search.toLowerCase())
+
+        ||
 
         feedback.comments
-            .toLowerCase()
-            .includes(search.toLowerCase()) ||
-
-        feedback.employeeTraining.feedbackStatus
             .toLowerCase()
             .includes(search.toLowerCase())
 
@@ -41,75 +57,149 @@ function FeedbackHistory() {
 
     return (
 
-        <div className="container">
+        <>
 
-            <h1>Feedback History</h1>
+            <PageHeader
 
-            <p>Total Feedback: {filteredFeedbacks.length}</p>
+                title="Feedback History"
 
-            <input
-                type="text"
-                placeholder="🔍 Search Employee, Training, Comments..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <table>
+                <div
+                    style={{
+                        display:"flex",
+                        justifyContent:"space-between",
+                        alignItems:"center",
+                        marginBottom:"25px"
+                    }}
+                >
 
-                <thead>
+                    <div>
 
-                <tr>
-                    <th>ID</th>
-                    <th>Employee</th>
-                    <th>Training</th>
-                    <th>Rating</th>
-                    <th>Comments</th>
-                    <th>Status</th>
-                </tr>
+                        <h3>Total Feedback</h3>
 
-                </thead>
+                        <p
+                            style={{
+                                color:"#64748B"
+                            }}
+                        >
+                            {feedbacks.length} Feedback Submitted
+                        </p>
 
-                <tbody>
+                    </div>
 
-                {filteredFeedbacks.map((feedback) => (
+                    <div
+                        style={{
+                            position:"relative"
+                        }}
+                    >
 
-                    <tr key={feedback.id}>
+                        <FaSearch
 
-                        <td>{feedback.id}</td>
+                            style={{
+                                position:"absolute",
+                                left:"16px",
+                                top:"15px",
+                                color:"#94A3B8"
+                            }}
 
-                        <td>{feedback.employeeTraining.employee.employeeName}</td>
+                        />
 
-                        <td>{feedback.employeeTraining.training.trainingName}</td>
+                        <input
 
-                        <td>{feedback.overallEffectiveness}/5</td>
+                            className="search-box"
 
-                        <td>{feedback.comments}</td>
+                            placeholder="Search Feedback..."
 
-                        <td>
-                            <span
-                                className={
-                                    feedback.employeeTraining.feedbackStatus === "COMPLETED"
-                                        ? "status completed"
-                                        : feedback.employeeTraining.feedbackStatus === "PENDING"
-                                        ? "status pending"
-                                        : "status overdue"
-                                }
-                            >
-                                {feedback.employeeTraining.feedbackStatus}
-                            </span>
-                        </td>
+                            value={search}
+
+                            onChange={(e)=>
+                                setSearch(e.target.value)
+                            }
+
+                            style={{
+                                paddingLeft:"45px"
+                            }}
+
+                        />
+
+                    </div>
+
+                </div>
+
+                <table className="data-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Employee</th>
+
+                        <th>Training</th>
+
+                        <th>Rating</th>
+
+                        <th>Status</th>
+
+                        <th>Comments</th>
 
                     </tr>
 
-                ))}
+                    </thead>
 
-                </tbody>
+                    <tbody>
 
-            </table>
+                    {filteredFeedbacks.map(feedback=>(
 
-        </div>
+                        <tr key={feedback.id}>
+
+                            <td>
+
+                                {feedback.employeeTraining.employee.employeeName}
+
+                            </td>
+
+                            <td>
+
+                                {feedback.employeeTraining.training.trainingName}
+
+                            </td>
+
+                            <td>
+
+                                ⭐ {feedback.overallEffectiveness}/5
+
+                            </td>
+
+                            <td>
+
+                                <StatusBadge
+
+                                    status={feedback.employeeTraining.feedbackStatus}
+
+                                />
+
+                            </td>
+
+                            <td>
+
+                                {feedback.comments}
+
+                            </td>
+
+                        </tr>
+
+                    ))}
+
+                    </tbody>
+
+                </table>
+
+            </ContentCard>
+
+        </>
 
     );
 

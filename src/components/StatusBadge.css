@@ -1,0 +1,43 @@
+.status{
+
+    padding:6px 14px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.active{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.pending{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+.completed{
+
+    background:#DBEAFE;
+
+    color:#2563EB;
+
+}
+
+.overdue{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}

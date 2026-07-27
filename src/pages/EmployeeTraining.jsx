@@ -1,101 +1,209 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { FaSearch } from "react-icons/fa";
+
+import api from "../services/api";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
+import StatusBadge from "../components/StatusBadge";
+
 import "../App.css";
 
 function EmployeeTraining() {
 
     const [records, setRecords] = useState([]);
+
     const [search, setSearch] = useState("");
 
     useEffect(() => {
 
-        axios.get("http://localhost:8080/employee-training/all")
-            .then((response) => {
-                setRecords(response.data);
-            })
-            .catch((error) => {
-                console.log(error);
-            });
+        loadAssignments();
 
     }, []);
 
-    const filteredRecords = records.filter((record) =>
-        record.employee.employeeName.toLowerCase().includes(search.toLowerCase()) ||
-        record.training.trainingName.toLowerCase().includes(search.toLowerCase()) ||
-        record.feedbackStatus.toLowerCase().includes(search.toLowerCase())
+    const loadAssignments = () => {
+
+        api.get("/employee-training/all")
+
+            .then((response) => {
+
+                setRecords(response.data);
+
+            })
+
+            .catch(console.log);
+
+    };
+
+    const filteredRecords = records.filter(record =>
+
+        record.employee.employeeName
+            .toLowerCase()
+            .includes(search.toLowerCase())
+
+        ||
+
+        record.training.trainingName
+            .toLowerCase()
+            .includes(search.toLowerCase())
+
+        ||
+
+        record.feedbackStatus
+            .toLowerCase()
+            .includes(search.toLowerCase())
+
     );
 
     return (
 
-        <div className="container">
+        <>
 
-            <h1>Employee Training</h1>
+            <PageHeader
 
-            <p>Total Records: {filteredRecords.length}</p>
+                title="Assignment List"
 
-            <input
-                type="text"
-                placeholder="🔍 Search Employee, Training or Status..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <table>
+                <div
+                    style={{
+                        display:"flex",
+                        justifyContent:"space-between",
+                        alignItems:"center",
+                        marginBottom:"25px"
+                    }}
+                >
 
-                <thead>
+                    <div>
 
-                <tr>
-                    <th>ID</th>
-                    <th>Employee</th>
-                    <th>Training</th>
-                    <th>Completion Date</th>
-                    <th>Due Date</th>
-                    <th>Status</th>
-                </tr>
+                        <h3>Total Assignments</h3>
 
-                </thead>
+                        <p
+                            style={{
+                                color:"#64748B"
+                            }}
+                        >
+                            {records.length} Assigned Trainings
+                        </p>
 
-                <tbody>
+                    </div>
 
-                {filteredRecords.map((record) => (
+                    <div
+                        style={{
+                            position:"relative"
+                        }}
+                    >
 
-                    <tr key={record.id}>
+                        <FaSearch
 
-                        <td>{record.id}</td>
+                            style={{
+                                position:"absolute",
+                                left:"15px",
+                                top:"15px",
+                                color:"#94A3B8"
+                            }}
 
-                        <td>{record.employee.employeeName}</td>
+                        />
 
-                        <td>{record.training.trainingName}</td>
+                        <input
 
-                        <td>{record.completionDate}</td>
+                            className="search-box"
 
-                        <td>{record.feedbackDueDate}</td>
+                            placeholder="Search Assignment..."
 
-                        <td>
-                            <span
-                                className={
-                                    record.feedbackStatus === "COMPLETED"
-                                        ? "status completed"
-                                        : record.feedbackStatus === "PENDING"
-                                        ? "status pending"
-                                        : "status overdue"
-                                }
-                            >
-                                {record.feedbackStatus}
-                            </span>
-                        </td>
+                            value={search}
+
+                            onChange={(e)=>
+                                setSearch(e.target.value)
+                            }
+
+                            style={{
+                                paddingLeft:"42px"
+                            }}
+
+                        />
+
+                    </div>
+
+                </div>
+
+                <table className="data-table">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Employee</th>
+
+                        <th>Training</th>
+
+                        <th>Completion Date</th>
+
+                        <th>Due Date</th>
+
+                        <th>Status</th>
 
                     </tr>
 
-                ))}
+                    </thead>
 
-                </tbody>
+                    <tbody>
 
-            </table>
+                    {
 
-        </div>
+                        filteredRecords.map(record=>(
+
+                            <tr key={record.id}>
+
+                                <td>
+
+                                    {record.employee.employeeName}
+
+                                </td>
+
+                                <td>
+
+                                    {record.training.trainingName}
+
+                                </td>
+
+                                <td>
+
+                                    {record.completionDate}
+
+                                </td>
+
+                                <td>
+
+                                    {record.feedbackDueDate}
+
+                                </td>
+
+                                <td>
+
+                                    <StatusBadge
+
+                                        status={record.feedbackStatus}
+
+                                    />
+
+                                </td>
+
+                            </tr>
+
+                        ))
+
+                    }
+
+                    </tbody>
+
+                </table>
+
+            </ContentCard>
+
+        </>
 
     );
 

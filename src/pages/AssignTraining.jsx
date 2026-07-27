@@ -1,143 +1,244 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../services/api";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
+
 import "../App.css";
 
 function AssignTraining() {
 
     const [assignment, setAssignment] = useState({
+
         employeeId: "",
+
         trainingId: "",
+
         completionDate: ""
+
     });
 
     const [employees, setEmployees] = useState([]);
+
     const [trainings, setTrainings] = useState([]);
 
     useEffect(() => {
 
-        axios.get("http://localhost:8080/employees/all")
-            .then(response => {
-                setEmployees(response.data);
-            })
-            .catch(error => {
-                console.log(error);
-            });
+        loadEmployees();
 
-        axios.get("http://localhost:8080/training/all")
-            .then(response => {
-                setTrainings(response.data);
-            })
-            .catch(error => {
-                console.log(error);
-            });
+        loadTrainings();
 
     }, []);
+
+    const loadEmployees = () => {
+
+        api.get("/employees/all")
+
+                .then((response)=>{
+
+                    setEmployees(response.data);
+
+                })
+
+                .catch(console.log);
+
+    };
+
+    const loadTrainings = () => {
+
+        api.get("/training/all")
+
+                .then((response)=>{
+
+                    setTrainings(response.data);
+
+                })
+
+                .catch(console.log);
+
+    };
 
     const handleChange = (e) => {
 
         setAssignment({
+
             ...assignment,
-            [e.target.name]: e.target.value
+
+            [e.target.name]:e.target.value
+
         });
 
     };
 
     const assignTraining = () => {
 
-        axios.post("http://localhost:8080/employee-training", assignment)
-            .then(() => {
+        if(
 
-                alert("Training Assigned Successfully!");
+            assignment.employeeId==="" ||
+
+            assignment.trainingId==="" ||
+
+            assignment.completionDate===""
+
+        ){
+
+            alert("Please complete all fields.");
+
+            return;
+
+        }
+
+        api.post("/employee-training",assignment)
+
+            .then(()=>{
+
+                alert("Training assigned successfully!");
 
                 setAssignment({
-                    employeeId: "",
-                    trainingId: "",
-                    completionDate: ""
+
+                    employeeId:"",
+
+                    trainingId:"",
+
+                    completionDate:""
+
                 });
 
             })
-            .catch(error => {
-                console.log(error);
-                alert("Error assigning training");
-            });
+
+            .catch(console.log);
 
     };
 
-    return (
+    return(
 
-        <div className="container">
+        <>
 
-            <h1>Assign Training</h1>
+            <PageHeader
 
-            <label>Employee</label>
-            <br />
+                title="Assign Training"
 
-            <select
-                name="employeeId"
-                value={assignment.employeeId}
-                onChange={handleChange}
-            >
-
-                <option value="">Select Employee</option>
-
-                {employees.map(employee => (
-
-                    <option
-                        key={employee.id}
-                        value={employee.id}
-                    >
-                        {employee.employeeName} ({employee.department})
-                    </option>
-
-                ))}
-
-            </select>
-
-            <br /><br />
-
-            <label>Training</label>
-            <br />
-
-            <select
-                name="trainingId"
-                value={assignment.trainingId}
-                onChange={handleChange}
-            >
-
-                <option value="">Select Training</option>
-
-                {trainings.map(training => (
-
-                    <option
-                        key={training.id}
-                        value={training.id}
-                    >
-                        {training.trainingName}
-                    </option>
-
-                ))}
-
-            </select>
-
-            <br /><br />
-
-            <label>Completion Date</label>
-            <br />
-
-            <input
-                type="date"
-                name="completionDate"
-                value={assignment.completionDate}
-                onChange={handleChange}
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <button onClick={assignTraining}>
-                Assign Training
-            </button>
+                <div className="form-container">
 
-        </div>
+                    <div className="form-group">
+
+                        <label>Employee</label>
+
+                        <select
+
+                            name="employeeId"
+
+                            value={assignment.employeeId}
+
+                            onChange={handleChange}
+
+                        >
+
+                            <option value="">Select Employee</option>
+
+                            {
+
+                                employees.map(employee=>(
+
+                                    <option
+
+                                        key={employee.id}
+
+                                        value={employee.id}
+
+                                    >
+
+                                        {employee.employeeName} ({employee.department})
+
+                                    </option>
+
+                                ))
+
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Training</label>
+
+                        <select
+
+                            name="trainingId"
+
+                            value={assignment.trainingId}
+
+                            onChange={handleChange}
+
+                        >
+
+                            <option value="">Select Training</option>
+
+                            {
+
+                                trainings.map(training=>(
+
+                                    <option
+
+                                        key={training.id}
+
+                                        value={training.id}
+
+                                    >
+
+                                        {training.trainingName}
+
+                                    </option>
+
+                                ))
+
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Completion Date</label>
+
+                        <input
+
+                            type="date"
+
+                            name="completionDate"
+
+                            value={assignment.completionDate}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <button
+
+                        className="primary-btn"
+
+                        onClick={assignTraining}
+
+                    >
+
+                        Assign Training
+
+                    </button>
+
+                </div>
+
+            </ContentCard>
+
+        </>
 
     );
 

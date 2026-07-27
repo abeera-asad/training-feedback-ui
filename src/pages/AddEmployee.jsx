@@ -1,86 +1,165 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
+
 import "../App.css";
 
 function AddEmployee() {
 
     const [employee, setEmployee] = useState({
+
         employeeName: "",
+
         department: "",
+
         email: ""
+
     });
 
     const handleChange = (e) => {
 
         setEmployee({
+
             ...employee,
+
             [e.target.name]: e.target.value
+
         });
 
     };
 
     const saveEmployee = () => {
 
-        axios.post("http://localhost:8080/employees", employee)
+        if (
+
+            employee.employeeName.trim() === "" ||
+
+            employee.department.trim() === "" ||
+
+            employee.email.trim() === ""
+
+        ) {
+
+            alert("Please fill all fields.");
+
+            return;
+
+        }
+
+        api.post("/employees", employee)
+
             .then(() => {
 
-                alert("Employee Added Successfully!");
+                alert("Employee added successfully!");
 
                 setEmployee({
+
                     employeeName: "",
+
                     department: "",
+
                     email: ""
+
                 });
 
             })
-            .catch(error => {
+
+            .catch((error) => {
+
                 console.log(error);
-                alert("Error Saving Employee");
+
+                alert("Unable to save employee.");
+
             });
 
     };
 
     return (
 
-        <div className="container">
+        <>
 
-            <h1>Add Employee</h1>
-
-            <input
-                type="text"
-                name="employeeName"
-                placeholder="Employee Name"
-                value={employee.employeeName}
-                onChange={handleChange}
+            <PageHeader
+                title="Add Employee"
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <input
-                type="text"
-                name="department"
-                placeholder="Department"
-                value={employee.department}
-                onChange={handleChange}
-            />
+                <div className="form-container">
 
-            <br /><br />
+                    <div className="form-group">
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                value={employee.email}
-                onChange={handleChange}
-            />
+                        <label>Employee Name</label>
 
-            <br /><br />
+                        <input
 
-            <button onClick={saveEmployee}>
-                Save Employee
-            </button>
+                            type="text"
 
-        </div>
+                            name="employeeName"
+
+                            placeholder="Enter employee name"
+
+                            value={employee.employeeName}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Department</label>
+
+                        <input
+
+                            type="text"
+
+                            name="department"
+
+                            placeholder="Enter department"
+
+                            value={employee.department}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Email</label>
+
+                        <input
+
+                            type="email"
+
+                            name="email"
+
+                            placeholder="Enter email address"
+
+                            value={employee.email}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <button
+                        className="primary-btn"
+                        onClick={saveEmployee}
+                    >
+                        Save Employee
+                    </button>
+
+                </div>
+
+            </ContentCard>
+
+        </>
 
     );
 

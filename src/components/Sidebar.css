@@ -1,0 +1,173 @@
+.sidebar{
+
+    width:280px;
+    min-height:100vh;
+
+    background:#0F172A;
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    padding:26px 18px;
+
+}
+
+.logo-area{
+
+    display:flex;
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:40px;
+
+}
+
+.logo-icon{
+
+    width:58px;
+    height:58px;
+
+    background:#2563EB;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:28px;
+
+}
+
+.logo-area h2{
+
+    font-size:30px;
+    margin-bottom:4px;
+
+}
+
+.logo-area span{
+
+    color:#94A3B8;
+    font-size:13px;
+
+}
+
+.menu{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+}
+
+.menu a,
+.menu-section{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:14px 16px;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.menu a:hover,
+.menu-section:hover{
+
+    background:#1E293B;
+
+}
+
+.menu a{
+
+    justify-content:flex-start;
+    gap:14px;
+
+}
+
+.menu .active{
+
+    background:#2563EB;
+
+    color:white;
+
+}
+
+.menu-section span{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.submenu{
+
+    display:flex;
+    flex-direction:column;
+
+    margin-left:16px;
+    margin-bottom:10px;
+
+}
+
+.submenu a{
+
+    padding:12px 18px;
+
+    color:#CBD5E1;
+
+    font-size:14px;
+
+}
+
+.submenu a:hover{
+
+    color:white;
+
+}
+
+.bottom-menu{
+
+    border-top:1px solid #334155;
+
+    padding-top:20px;
+
+}
+
+.bottom-menu a{
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    padding:12px 14px;
+
+    border-radius:10px;
+
+    margin-top:8px;
+
+    color:#CBD5E1;
+
+}
+
+.bottom-menu a:hover{
+
+    background:#1E293B;
+
+    color:white;
+
+}

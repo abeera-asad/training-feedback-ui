@@ -1,12 +1,15 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import AddTraining from "./pages/AddTraining";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Layout from "./components/Layout";
+
 import Dashboard from "./pages/Dashboard";
 import Employees from "./pages/Employees";
+import AddEmployee from "./pages/AddEmployee";
 import Trainings from "./pages/Trainings";
+import AddTraining from "./pages/AddTraining";
+import AssignTraining from "./pages/AssignTraining";
 import EmployeeTraining from "./pages/EmployeeTraining";
 import Feedback from "./pages/Feedback";
-import AddEmployee from "./pages/AddEmployee";
-import AssignTraining from "./pages/AssignTraining";
 import FeedbackHistory from "./pages/FeedbackHistory";
 
 import "./App.css";
@@ -17,52 +20,31 @@ function App() {
 
         <BrowserRouter>
 
-            <nav className="navbar">
+            <Layout>
 
-                <h2>Training Feedback System</h2>
+                <Routes>
 
-                <div>
+                    <Route path="/" element={<Dashboard />} />
 
-                    <Link to="/">🏠 Dashboard</Link>
+                    <Route path="/employees" element={<Employees />} />
 
-                    <Link to="/employees">👥 Employees</Link>
+                    <Route path="/add-employee" element={<AddEmployee />} />
 
-                    <Link to="/add-employee">➕ Add Employee</Link>
+                    <Route path="/trainings" element={<Trainings />} />
 
-                    <Link to="/trainings">📚 Trainings</Link><Link to="/add-training">➕ Add Training</Link>
+                    <Route path="/add-training" element={<AddTraining />} />
 
-                    <Link to="/assign-training">🎓 Assign Training</Link>
+                    <Route path="/assign-training" element={<AssignTraining />} />
 
-                    <Link to="/employee-training">📋 Employee Training</Link>
+                    <Route path="/employee-training" element={<EmployeeTraining />} />
 
-                    <Link to="/feedback">📝 Feedback</Link>
+                    <Route path="/feedback" element={<Feedback />} />
 
-                    <Link to="/feedback-history">📊 Feedback History</Link>
+                    <Route path="/feedback-history" element={<FeedbackHistory />} />
 
-                </div>
+                </Routes>
 
-            </nav>
-
-            <Routes>
-
-                <Route path="/" element={<Dashboard />} />
-
-                <Route path="/employees" element={<Employees />} />
-
-                <Route path="/add-employee" element={<AddEmployee />} />
-
-                <Route path="/trainings" element={<Trainings />} />
-
-                <Route path="/assign-training" element={<AssignTraining />} />
-
-                <Route path="/employee-training" element={<EmployeeTraining />} />
-
-                <Route path="/feedback" element={<Feedback />} />
-
-                <Route path="/feedback-history" element={<FeedbackHistory />} />
-                <Route path="/add-training" element={<AddTraining />} />
-
-            </Routes>
+            </Layout>
 
         </BrowserRouter>
 

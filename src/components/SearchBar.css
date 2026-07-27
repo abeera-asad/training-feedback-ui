@@ -1,0 +1,37 @@
+.search-section{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+}
+
+.search-section input{
+
+    width:350px;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #E5E7EB;
+
+    font-size:15px;
+
+}
+
+.search-section select{
+
+    width:220px;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #E5E7EB;
+
+    font-size:15px;
+
+}

@@ -1,82 +1,130 @@
 import { useState } from "react";
-import axios from "axios";
+
+import api from "../services/api";
+
 import "../App.css";
+
+import PageHeader from "../components/PageHeader";
+import ContentCard from "../components/ContentCard";
 
 function AddTraining() {
 
     const [training, setTraining] = useState({
+
         trainingName: "",
+
         completionDate: ""
+
     });
 
     const handleChange = (e) => {
 
         setTraining({
+
             ...training,
+
             [e.target.name]: e.target.value
+
         });
 
     };
 
     const saveTraining = () => {
 
-        axios.post("http://localhost:8080/training", training)
+        if (
+
+            training.trainingName === "" ||
+
+            training.completionDate === ""
+
+        ) {
+
+            alert("Please fill all fields.");
+
+            return;
+
+        }
+
+        api.post("/training", training)
+
             .then(() => {
 
-                alert("Training Added Successfully!");
+                alert("Training added successfully!");
 
                 setTraining({
+
                     trainingName: "",
+
                     completionDate: ""
+
                 });
 
             })
-            .catch(error => {
 
-                console.log(error);
-                alert("Error Saving Training");
-
-            });
+            .catch(console.log);
 
     };
 
     return (
 
-        <div className="container">
+        <>
 
-            <h1>Add Training</h1>
-
-            <label>Training Name</label>
-
-            <br />
-
-            <input
-                type="text"
-                name="trainingName"
-                value={training.trainingName}
-                onChange={handleChange}
+            <PageHeader
+                title="Add Training"
             />
 
-            <br /><br />
+            <ContentCard>
 
-            <label>Completion Date</label>
+                <div className="form-container">
 
-            <br />
+                    <div className="form-group">
 
-            <input
-                type="date"
-                name="completionDate"
-                value={training.completionDate}
-                onChange={handleChange}
-            />
+                        <label>Training Name</label>
 
-            <br /><br />
+                        <input
 
-            <button onClick={saveTraining}>
-                Save Training
-            </button>
+                            name="trainingName"
 
-        </div>
+                            placeholder="Training Name"
+
+                            value={training.trainingName}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <div className="form-group">
+
+                        <label>Completion Date</label>
+
+                        <input
+
+                            type="date"
+
+                            name="completionDate"
+
+                            value={training.completionDate}
+
+                            onChange={handleChange}
+
+                        />
+
+                    </div>
+
+                    <button
+                        className="primary-btn"
+                        onClick={saveTraining}
+                    >
+                        Save Training
+                    </button>
+
+                </div>
+
+            </ContentCard>
+
+        </>
 
     );
 
